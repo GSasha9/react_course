@@ -1,20 +1,38 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import SearchPanel from './components/SearchPanel/SearchPanel';
+import { unitsName } from './types/units.type';
+import type { UnitsType } from './types/units.type';
+import { useState } from 'react';
+import './App.scss';
+import { getCityCoordinate, getWeather } from './api/weather';
+import type { WeatherResponse } from './api/weather.types';
+import WeatherCard from './components/WeatherCard/WeatherCard';
+
 export function App() {
+  const [city, setCity] = useState<string>('');
+  const [searchedCity, setSearchedCity] = useState<string>('');
+  const [units, setUnits] = useState<UnitsType>(unitsName.metric);
+  const [data, setData] = useState<WeatherResponse | null>(null);
+
+  async function handleSearch(submittedCity: string) {
+    const cityData = await getCityCoordinate(submittedCity);
+    const weather = await getWeather(cityData.latitude, cityData.longitude, units);
+    setSearchedCity(cityData.name);
+    setData(weather);
+  }
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+    <main className="app">
+      <section className="app__panel">
+        <h1 className="app__title">Weather Dashboard</h1>
+        <SearchPanel
+          city={city}
+          setCity={setCity}
+          unit={units}
+          setUnit={setUnits}
+          onSearch={handleSearch}
+        />
+        <WeatherCard city={searchedCity} weatherData={data} />
+      </section>
     </main>
   );
 }

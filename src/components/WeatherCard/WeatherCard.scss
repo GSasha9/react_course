@@ -1,0 +1,73 @@
+@use '../../styles/variables' as *;
+
+.weather-card {
+  margin-top: 24px;
+  padding: clamp(20px, 4vw, 28px);
+  border: 1px solid $border;
+  border-radius: 20px;
+  background: linear-gradient(140deg, $surface 0%, #fff8eb 100%);
+  box-shadow: 0 12px 28px rgba(95, 78, 50, 0.08);
+
+  &__eyebrow {
+    margin: 0 0 6px;
+    color: $accent-dark;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    letter-spacing: -0.03em;
+  }
+
+  &__temperature {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 18px 0 22px;
+  }
+
+  &__value {
+    color: $accent-dark;
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  &__unit {
+    color: $muted;
+    font-size: 1.1rem;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+
+  &__detail {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid rgba($border, 0.8);
+    border-radius: 14px;
+    background: rgba($white, 0.72);
+
+    dt {
+      margin-bottom: 6px;
+      color: $muted;
+      font-size: 0.8rem;
+    }
+
+    dd {
+      margin: 0;
+      color: $ink;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+  }
+}
