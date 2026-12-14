@@ -95,3 +95,11 @@
 - **Decision & justification:** Declined — chose to hide/block until Search; justification still owed.
 - **Concepts explained:** The selector's current choice and the units used by an already-fetched result are separate state concepts.
 - **TODO:** Revisit the rationale for this behavior.
+
+## 2026-12-14 — Deploying with GitHub Pages
+
+- **Did:** Chose GitHub Actions Pages artifact deployment after pushes to the project branch.
+- **Options considered:** A GitHub Actions workflow uploading a Pages artifact or the `gh-pages` package publishing `dist` to a branch. Compared CI automation, required GitHub Actions permissions, and where published files are stored. Read `docs/TASK.md` → Technical Requirements and the Vite static deployment and GitHub Pages custom workflow guides.
+- **Decision & justification:** Chose GitHub Actions Pages artifact — “Автоматический деплой — после push в нужную ветку GitHub Actions собирает проект и публикует его. Официальный механизм GitHub Pages — публикация через Actions.”
+- **Concepts explained:** Project Pages needs a Vite base path matching the repository name; Pages publishing uses the Actions artifact and deploy permissions.
+- **TODO:** Configure Pages to use GitHub Actions in repository settings and add the resulting URL to the PR description.
