@@ -79,3 +79,11 @@
 - **Decision & justification:** `useReducer` gives one place for add/delete/refetch/success/error transitions. Custom hooks isolate reusable search, persistence, and collection logic; UI components stay focused on rendering.
 - **Concepts explained:** Hooks extract state and side effects; reducers centralize related state transitions; components remain mostly presentational.
 - **TODO:** Keep hooks focused and add tests for reducer transitions and hook behavior.
+
+## 2026-12-14 — Test strategy
+
+- **Did:** Choose a behavioral testing strategy for components and app integration.
+- **Options considered:** Component-only smoke tests, implementation-detail assertions, or user-visible component interaction/async/integration tests.
+- **Decision & justification:** Chose component, interaction, async, and integration tests, asserting visible behavior and user outcomes rather than internal implementation.
+- **Concepts explained:** RTL tests the rendered UI and user interactions; Vitest mocks external calls and async boundaries.
+- **TODO:** Add tests for every component and cover loading, error, success, and interaction states.
