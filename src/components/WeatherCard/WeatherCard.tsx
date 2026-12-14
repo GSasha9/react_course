@@ -1,10 +1,10 @@
 import type { WeatherResponse } from '../../api/weather.types';
 import './WeatherCard.scss';
 
-type WeatherCardProps = {
+interface WeatherCardProps {
   city: string;
   weatherData: WeatherResponse | null;
-};
+}
 
 function WeatherCard({ city, weatherData }: WeatherCardProps) {
   if (!weatherData) return null;

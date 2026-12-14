@@ -1,10 +1,10 @@
 import type { UnitsType } from '../../types/units.type';
 import './UnitsSelector.scss';
 
-type UnitsSelectorProps = {
+interface UnitsSelectorProps {
   units: UnitsType;
   setUnits: (units: UnitsType) => void;
-};
+}
 
 function UnitsSelector({ units, setUnits }: UnitsSelectorProps) {
   return (

@@ -6,18 +6,36 @@ import './App.scss';
 import { getCityCoordinate, getWeather } from './api/weather';
 import type { WeatherResponse } from './api/weather.types';
 import WeatherCard from './components/WeatherCard/WeatherCard';
+import ErrorComponent from './components/ErrorComponent/ErrorComponent';
+import Loading from './components/Loading/Loading';
 
 export function App() {
   const [city, setCity] = useState<string>('');
   const [searchedCity, setSearchedCity] = useState<string>('');
   const [units, setUnits] = useState<UnitsType>(unitsName.metric);
   const [data, setData] = useState<WeatherResponse | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>('');
 
   async function handleSearch(submittedCity: string) {
-    const cityData = await getCityCoordinate(submittedCity);
-    const weather = await getWeather(cityData.latitude, cityData.longitude, units);
-    setSearchedCity(cityData.name);
-    setData(weather);
+    setLoading(true);
+    setErrorMessage('');
+
+    try {
+      const cityData = await getCityCoordinate(submittedCity);
+      const weather = await getWeather(cityData.latitude, cityData.longitude, units);
+      setSearchedCity(cityData.name);
+      setData(weather);
+    } catch (error) {
+      if (error instanceof Error) {
+        setErrorMessage(error.message);
+      } else {
+        setErrorMessage('Something went wrong. Try again');
+      }
+    } finally {
+      console.log(errorMessage);
+      setLoading(false);
+    }
   }
 
   return (
@@ -31,7 +49,9 @@ export function App() {
           setUnit={setUnits}
           onSearch={handleSearch}
         />
-        <WeatherCard city={searchedCity} weatherData={data} />
+        {loading && <Loading />}
+        {!loading && data && <WeatherCard city={searchedCity} weatherData={data} />}
+        {errorMessage && <ErrorComponent errorMessage={errorMessage} />}
       </section>
     </main>
   );

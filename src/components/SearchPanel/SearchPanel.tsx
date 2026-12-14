@@ -3,13 +3,13 @@ import SearchInput from '../SearchInput/SearchInput';
 import UnitsSelector from '../UnitsSelector/UnitsSelector';
 import './SearchPanel.scss';
 
-type SearchPanelProps = {
+interface SearchPanelProps {
   city: string;
   setCity: (city: string) => void;
   unit: UnitsType;
   setUnit: (unit: UnitsType) => void;
   onSearch: (city: string) => void;
-};
+}
 
 function SearchPanel({ city, setCity, unit, setUnit, onSearch }: SearchPanelProps) {
   return (

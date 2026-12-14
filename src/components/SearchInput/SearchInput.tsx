@@ -1,9 +1,9 @@
 import './SearchInput.scss';
 
-type SearchInputProps = {
+interface SearchInputProps {
   city: string;
   setCity: (city: string) => void;
-};
+}
 
 function SearchInput({ city, setCity }: SearchInputProps) {
   return (
