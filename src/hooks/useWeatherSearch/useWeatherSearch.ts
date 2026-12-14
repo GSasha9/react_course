@@ -24,6 +24,7 @@ export function useWeatherSearch() {
     async function fetchWeather() {
       if (!searchRequest) return;
       try {
+        setLoading(true);
         const cityData = await getCityCoordinate(searchRequest.city);
 
         const weather = await getWeather(

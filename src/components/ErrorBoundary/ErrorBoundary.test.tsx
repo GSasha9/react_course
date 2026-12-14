@@ -6,7 +6,7 @@ import ErrorBoundaryTestTrigger from './ErrorBoundaryTestTrigger';
 describe('ErrorBoundary', () => {
   it('shows fallback UI and recovers after reset', async () => {
     const user = userEvent.setup();
-    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
 
     render(
       <ErrorBoundary>
