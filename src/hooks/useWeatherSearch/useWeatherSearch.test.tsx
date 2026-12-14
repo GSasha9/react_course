@@ -1,9 +1,9 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
-import { useWeatherSearch } from './useWeatherSearch';
-import { getCityCoordinate, getWeather } from '../api/weather';
+import { useWeatherSearch } from '../useWeatherSearch/useWeatherSearch';
+import { getCityCoordinate, getWeather } from '../../api/weather';
 
-vi.mock('../api/weather', () => ({
+vi.mock('../../api/weather', () => ({
   getCityCoordinate: vi.fn(),
   getWeather: vi.fn(),
 }));
@@ -45,6 +45,7 @@ describe('useWeatherSearch', () => {
 
     await waitFor(() => expect(result.current.data).not.toBeNull());
     expect(result.current.searchedCity).toBe('Minsk');
+    expect(result.current.searchedUnits).toBe('metric');
   });
 
   it('exposes a human-readable error', async () => {

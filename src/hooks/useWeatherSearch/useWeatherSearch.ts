@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { unitsName, type UnitsType } from '../types/units.type';
-import type { GeocodingResult, WeatherResponse } from '../api/weather.types';
-import { getCityCoordinate, getWeather } from '../api/weather';
+import { unitsName, type UnitsType } from '../../types/units.type';
+import type { GeocodingResult, WeatherResponse } from '../../api/weather.types';
+import { getCityCoordinate, getWeather } from '../../api/weather';
 
 interface SearchRequest {
   city: string;
@@ -12,6 +12,7 @@ export function useWeatherSearch() {
   const [searchedCity, setSearchedCity] = useState<string>('');
   const [currentLocation, setCurrentLocation] = useState<GeocodingResult | null>(null);
   const [units, setUnits] = useState<UnitsType>(unitsName.metric);
+  const [searchedUnits, setSearchedUnits] = useState<UnitsType | null>(null);
   const [data, setData] = useState<WeatherResponse | null>(null);
   const [searchRequest, setSearchRequest] = useState<SearchRequest | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -34,7 +35,7 @@ export function useWeatherSearch() {
         setSearchedCity(cityData.name);
         setCurrentLocation(cityData);
         setData(weather);
-        setUnits(searchRequest.units);
+        setSearchedUnits(searchRequest.units);
       } catch (error) {
         if (controller.signal.aborted) return;
 
@@ -66,6 +67,7 @@ export function useWeatherSearch() {
     currentLocation,
     units,
     setUnits,
+    searchedUnits,
     data,
     loading,
     errorMessage,

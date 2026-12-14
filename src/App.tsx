@@ -8,8 +8,8 @@ import SavedLocations from './components/SavedLocations/SavedLocations';
 import { createWeatherId } from './utils/createWeatherId';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import ErrorBoundaryTestTrigger from './components/ErrorBoundary/ErrorBoundaryTestTrigger';
-import { useSavedLocations } from './hooks/useSavedLocations';
-import { useWeatherSearch } from './hooks/useWeatherSearch';
+import { useSavedLocations } from './hooks/useSavedLocations/useSavedLocations';
+import { useWeatherSearch } from './hooks/useWeatherSearch/useWeatherSearch';
 
 export function App() {
   const [city, setCity] = useState('');
@@ -18,6 +18,7 @@ export function App() {
     searchedCity,
     currentLocation,
     units,
+    searchedUnits,
     setUnits,
     data,
     loading,
@@ -28,18 +29,18 @@ export function App() {
   const { savedLocations, dispatch, saveLocation } = useSavedLocations();
 
   function handleSaveLocation() {
-    if (!currentLocation || !data) return;
+    if (!currentLocation || !data || !searchedUnits) return;
 
-    saveLocation(currentLocation, data, units);
+    saveLocation(currentLocation, data, searchedUnits);
   }
 
   const currentSavedId =
-    currentLocation && data
+    currentLocation && data && searchedUnits
       ? createWeatherId(
           currentLocation.name,
           currentLocation.latitude,
           currentLocation.longitude,
-          units,
+          searchedUnits,
           data.current.temperature_2m,
           data.current.weather_code,
           data.current.time,

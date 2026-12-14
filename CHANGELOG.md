@@ -87,3 +87,11 @@
 - **Decision & justification:** Chose component, interaction, async, and integration tests, asserting visible behavior and user outcomes rather than internal implementation.
 - **Concepts explained:** RTL tests the rendered UI and user interactions; Vitest mocks external calls and async boundaries.
 - **TODO:** Add tests for every component and cover loading, error, success, and interaction states.
+
+## 2026-12-14 — Applying units only after Search
+
+- **Did:** Chose to hide/block the current weather result and saving when the selected units differ from the last successful search, until Search is pressed.
+- **Options considered:** Keep the prior result visible and associate it with the units of its successful search, or hide/block it until a new search applies the changed units. Read `docs/hooks.md` → Basic Hooks (`useState`).
+- **Decision & justification:** Declined — chose to hide/block until Search; justification still owed.
+- **Concepts explained:** The selector's current choice and the units used by an already-fetched result are separate state concepts.
+- **TODO:** Revisit the rationale for this behavior.
