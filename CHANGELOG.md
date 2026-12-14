@@ -47,3 +47,27 @@
 - **Decision & justification:** The user requested a centered overlay and chose `dialog::backdrop`.
 - **Concepts explained:** The native backdrop is available for modal dialogs opened with `showModal()`; fixed positioning and `z-index` control the dialog's placement and stacking.
 - **TODO:** None.
+
+## 2026-12-14 — Triggering an individual refetch
+
+- **Did:** Chose to trigger an item's refetch effect from its `loading` status.
+- **Options considered:** Have the effect react to the item's `loading` status or to a separate request id/counter. Weighed repeat refetches, duplicate requests, and stale responses. Read `docs/hooks.md` → `useReducer` and `useEffect`.
+- **Decision & justification:** Chose the `loading` status to prevent a lot of parallel requests.
+- **Concepts explained:** The reducer changes per-item state; the effect performs the network request; success and error actions need the item `id` so concurrent results update the correct item.
+- **TODO:** Implement the reducer transitions and effect with per-item success/error actions and stale-response cleanup.
+
+## 2026-12-14 — Mapping API weather data for the reducer
+
+- **Did:** Chose a separate pure mapper to convert API weather data and location details into the reducer's saved-location model.
+- **Options considered:** Build the object inline in `App.tsx`, extract a mapper, or form the model in the API layer. Weighed reuse by search/refetch, separation of API and app models, and testability.
+- **Decision & justification:** Chose a mapper — “не нагружать app компонент и не вмешивать api”.
+- **Concepts explained:** A mapper is a regular function, not a custom hook; `WeatherResponse` alone does not provide the full saved-location shape expected by the reducer.
+- **TODO:** Define the mapper input/output types and use it at the relevant reducer dispatches.
+
+## 2026-12-14 — Defining saved-result identity
+
+- **Did:** Chose to distinguish saved entries by city, units, weather values, and observation time.
+- **Options considered:** Treat city + units as one saved entry, or allow distinct weather results to have separate entries; considered whether temperature/code alone or also observation time should distinguish results, and whether different cities can share weather values.
+- **Decision & justification:** Distinguish by city, units, temperature, weather code, and observation time — “может нужно сохранить погоду на определенное время”.
+- **Concepts explained:** The `id` determines whether the reducer treats an entry as already saved.
+- **TODO:** Align ID creation and duplicate checks with the chosen identity criteria.

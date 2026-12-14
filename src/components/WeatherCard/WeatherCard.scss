@@ -17,10 +17,63 @@
     text-transform: uppercase;
   }
 
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
   &__title {
     margin: 0;
     font-size: clamp(1.5rem, 4vw, 2rem);
     letter-spacing: -0.03em;
+  }
+
+  &__save {
+    display: inline-grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid $border;
+    border-radius: 50%;
+    background: $white;
+    color: $accent-dark;
+    cursor: pointer;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    &:hover {
+      background: $accent-dark;
+      color: $white;
+    }
+
+    &[aria-pressed='true'] {
+      background: $accent-dark;
+      color: $white;
+
+      svg {
+        fill: currentColor;
+      }
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($accent-dark, 0.28);
+      outline-offset: 2px;
+    }
   }
 
   &__temperature {

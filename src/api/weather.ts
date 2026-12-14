@@ -20,8 +20,6 @@ export async function getCityCoordinate(city: string): Promise<GeocodingResult> 
 
   const data = (await response.json()) as GeocodingResponse;
 
-  console.log(!data.results?.length);
-
   if (!data.results?.length) {
     throw new Error('City not found');
   }
