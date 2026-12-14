@@ -71,3 +71,11 @@
 - **Decision & justification:** Distinguish by city, units, temperature, weather code, and observation time — “может нужно сохранить погоду на определенное время”.
 - **Concepts explained:** The `id` determines whether the reducer treats an entry as already saved.
 - **TODO:** Align ID creation and duplicate checks with the chosen identity criteria.
+
+## 2026-12-14 — State and hook boundaries
+
+- **Did:** Use `useReducer` for saved locations and custom hooks for reusable logic.
+- **Options considered:** `useState` or `useReducer`; inline state/effects or custom hooks. Reading: `docs/hooks.md` → Basic and Advanced Hooks, Custom Hooks.
+- **Decision & justification:** `useReducer` gives one place for add/delete/refetch/success/error transitions. Custom hooks isolate reusable search, persistence, and collection logic; UI components stay focused on rendering.
+- **Concepts explained:** Hooks extract state and side effects; reducers centralize related state transitions; components remain mostly presentational.
+- **TODO:** Keep hooks focused and add tests for reducer transitions and hook behavior.

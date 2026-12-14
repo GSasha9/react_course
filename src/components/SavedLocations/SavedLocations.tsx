@@ -1,4 +1,5 @@
 import type { SavedLocationState, SavedLocationAction } from '../../reducers/savedLocationReducer';
+import SavedLocationItem from '../SavedLocationItem/SavedLocationItem';
 import './SavedLocations.scss';
 
 interface SavedLocationsProps {
@@ -11,6 +12,7 @@ function SavedLocations({ locations, dispatch }: SavedLocationsProps) {
     <section className="saved-locations">
       <div className="saved-locations__header">
         <h2>Saved locations</h2>
+
         {locations.length > 0 && <span>{locations.length}</span>}
       </div>
 
@@ -19,67 +21,7 @@ function SavedLocations({ locations, dispatch }: SavedLocationsProps) {
       ) : (
         <ul className="saved-locations__list">
           {locations.map((location) => (
-            <li key={location.id} className="saved-locations__item">
-              <div className="saved-locations__content">
-                <h3>{location.name}</h3>
-
-                {location.weather && (
-                  <div className="saved-locations__weather">
-                    <p className="saved-locations__temperature">
-                      {location.weather.tempC}
-                      <span>{location.units === 'metric' ? '°C' : '°F'}</span>
-                    </p>
-                    <p className="saved-locations__updated">
-                      Updated{' '}
-                      {new Date(location.weather.fetchedAt).toLocaleTimeString('en-EN', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </p>
-                  </div>
-                )}
-
-                {location.status === 'loading' && (
-                  <p className="saved-locations__status">Updating weather...</p>
-                )}
-
-                {location.status === 'error' && (
-                  <p
-                    className="saved-locations__status saved-locations__status--error"
-                    role="alert"
-                  >
-                    {location.error}
-                  </p>
-                )}
-              </div>
-
-              <div className="saved-locations__actions">
-                <button
-                  type="button"
-                  disabled={location.status === 'loading'}
-                  onClick={() =>
-                    dispatch({
-                      type: 'refetch',
-                      payload: { id: location.id },
-                    })
-                  }
-                >
-                  Refresh
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    dispatch({
-                      type: 'delete',
-                      payload: { id: location.id },
-                    })
-                  }
-                >
-                  Delete
-                </button>
-              </div>
-            </li>
+            <SavedLocationItem key={location.id} location={location} dispatch={dispatch} />
           ))}
         </ul>
       )}

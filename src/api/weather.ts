@@ -4,7 +4,10 @@ const GEO_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
 const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
 
-export async function getCityCoordinate(city: string): Promise<GeocodingResult> {
+export async function getCityCoordinate(
+  city: string,
+  signal?: AbortSignal,
+): Promise<GeocodingResult> {
   const url = new URL(GEO_URL);
 
   url.searchParams.set('name', city);
@@ -12,7 +15,7 @@ export async function getCityCoordinate(city: string): Promise<GeocodingResult> 
   url.searchParams.set('language', 'en');
   url.searchParams.set('format', 'json');
 
-  const response = await fetch(url);
+  const response = await fetch(url, { signal });
 
   if (!response.ok) {
     throw new Error('City search failed');
@@ -31,6 +34,7 @@ export async function getWeather(
   latitude: number,
   longitude: number,
   units: string,
+  signal?: AbortSignal,
 ): Promise<WeatherResponse> {
   const url = new URL(WEATHER_URL);
 
@@ -49,7 +53,7 @@ export async function getWeather(
 
   url.searchParams.set('precipitation_unit', units === 'metric' ? 'mm' : 'inch');
 
-  const response = await fetch(url);
+  const response = await fetch(url, { signal });
 
   if (!response.ok) {
     throw new Error('Weather request failed');

@@ -1,0 +1,37 @@
+@use '../../styles/variables' as *;
+
+.error-boundary {
+  width: min(36rem, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid $border;
+  border-radius: 24px;
+  background: $surface;
+  box-shadow: 0 18px 45px rgba(95, 78, 50, 0.12);
+  color: $ink;
+  text-align: center;
+
+  &__button {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: $accent;
+    color: $ink;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+  }
+
+  &__test-trigger {
+    display: block;
+    margin: 24px auto 0;
+    padding: 8px 12px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background: transparent;
+    color: $ink;
+    cursor: pointer;
+    font: inherit;
+  }
+}

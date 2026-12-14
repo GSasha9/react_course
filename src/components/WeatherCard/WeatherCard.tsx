@@ -11,6 +11,21 @@ interface WeatherCardProps {
 function WeatherCard({ city, weatherData, isSaved, onSave }: WeatherCardProps) {
   if (!weatherData) return null;
 
+  const { current, current_units } = weatherData;
+  const updated = new Date(current.time).toLocaleString('en-EN', {
+    day: 'numeric',
+    month: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+  const details = [
+    ['Rain', current.rain, current_units.rain],
+    ['Humidity', current.relative_humidity_2m, current_units.relative_humidity_2m],
+    ['Wind speed', current.wind_speed_10m, current_units.wind_speed_10m],
+    ['Updated', updated, ''],
+  ];
+
   return (
     <section className="weather-card" aria-labelledby="weather-card-title">
       <header className="weather-card__header">
@@ -35,40 +50,18 @@ function WeatherCard({ city, weatherData, isSaved, onSave }: WeatherCardProps) {
         </button>
       </header>
       <p className="weather-card__temperature">
-        <span className="weather-card__value">{weatherData.current.temperature_2m}</span>
-        <span className="weather-card__unit">{weatherData.current_units.temperature_2m}</span>
+        <span className="weather-card__value">{current.temperature_2m}</span>
+        <span className="weather-card__unit">{current_units.temperature_2m}</span>
       </p>
       <dl className="weather-card__details">
-        <div className="weather-card__detail">
-          <dt>Rain</dt>
-          <dd>
-            {weatherData.current.rain} {weatherData.current_units.rain}
-          </dd>
-        </div>
-        <div className="weather-card__detail">
-          <dt>Humidity</dt>
-          <dd>
-            {weatherData.current.relative_humidity_2m}{' '}
-            {weatherData.current_units.relative_humidity_2m}
-          </dd>
-        </div>
-        <div className="weather-card__detail">
-          <dt>Wind speed</dt>
-          <dd>
-            {weatherData.current.wind_speed_10m} {weatherData.current_units.wind_speed_10m}
-          </dd>
-        </div>
-        <div className="weather-card__detail">
-          <dt>Updated</dt>
-          <dd>
-            {new Date(weatherData.current.time).toLocaleString('en-EN', {
-              day: 'numeric',
-              month: 'long',
-              hour: '2-digit',
-              minute: '2-digit',
-            })}
-          </dd>
-        </div>
+        {details.map(([label, value, unit]) => (
+          <div className="weather-card__detail" key={label}>
+            <dt>{label}</dt>
+            <dd>
+              {value} {unit}
+            </dd>
+          </div>
+        ))}
       </dl>
     </section>
   );
