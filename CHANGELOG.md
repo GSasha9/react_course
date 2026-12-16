@@ -15,3 +15,11 @@
 - **Decision & justification:** Data Mode, because centralized route-level handling of data loading, errors, and user actions simplifies application state management and testing.
 - **Concepts explained:** Installing the package alone does not configure a router mode; Data Mode organizes route data and actions at the route layer.
 - **TODO:** Configure the data router in SPA mode; decide the URL schema.
+
+## 2026-12-16 — Sass and style organization
+
+- **Did:** Installed Sass and added a global style foundation plus Sass Module styles for the root layout.
+- **Options considered:** One shared SCSS file versus Sass Modules per component. Criteria: how styles can be found and maintained as the app grows. Reading: `docs/TASK.md` has no specific visual-design requirement; `docs/README.md` has no Sass architecture guidance.
+- **Decision & justification:** Sass — «легче описывать стили дочерних, использовать переменные»; Sass Modules — «расширяемость и поддерживаемость».
+- **Concepts explained:** Sass Modules scope component class names; `global.scss` applies app-wide base styles, while the root layout module handles its own layout and navigation.
+- **TODO:** Extend component styles as routes are implemented; no specific visual direction was chosen. The full `pnpm build` is currently blocked by the unused `router` variable in `src/app/router.tsx`, and `App.test.tsx` renders `App` without router context.
