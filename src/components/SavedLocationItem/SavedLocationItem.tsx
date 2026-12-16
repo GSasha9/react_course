@@ -74,6 +74,7 @@ function SavedLocationItem({ location, dispatch }: SavedLocationItemProps) {
               <span>{location.units === 'metric' ? '°C' : '°F'}</span>
             </p>
 
+            <p className="saved-locations__status">{location.status}</p>
             <p className="saved-locations__updated">
               Updated{' '}
               {new Date(location.weather.fetchedAt).toLocaleTimeString('en-EN', {
