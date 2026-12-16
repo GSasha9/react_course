@@ -1,0 +1,40 @@
+@use '../../styles/variables' as *;
+
+.search-panel {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 150px auto;
+  gap: 10px;
+
+  &__button {
+    min-height: 48px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 12px;
+    color: $white;
+    background: $accent;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition:
+      background 160ms ease,
+      transform 160ms ease,
+      box-shadow 160ms ease;
+
+    &:hover {
+      background: $accent-dark;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(185, 130, 60, 0.28);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($accent, 0.28);
+      outline-offset: 3px;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .search-panel {
+    grid-template-columns: 1fr;
+  }
+}

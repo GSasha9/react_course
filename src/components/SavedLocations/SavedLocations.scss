@@ -1,0 +1,152 @@
+@use '../../styles/variables' as *;
+
+.saved-locations {
+  width: 100%;
+  max-height: calc(100vh - 64px);
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid $border;
+  border-radius: 24px;
+  background: rgba($surface, 0.96);
+  box-shadow: 0 18px 45px rgba(95, 78, 50, 0.12);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    span {
+      min-width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: $accent;
+      color: $white;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+  }
+
+  &__list {
+    max-height: calc(100vh - 150px);
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0 4px 0 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid rgba($border, 0.9);
+    border-radius: 16px;
+    background: $white;
+  }
+
+  &__content h3 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+  }
+
+  &__weather {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__temperature {
+    margin: 0;
+    color: $accent-dark;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+
+    span {
+      margin-left: 3px;
+      color: $muted;
+      font-size: 0.9rem;
+    }
+  }
+
+  &__updated,
+  &__status,
+  &__empty {
+    margin: 0;
+    color: $muted;
+    font-size: 0.8rem;
+  }
+
+  &__status {
+    margin-top: 8px;
+
+    &--error {
+      color: #b44b42;
+    }
+  }
+
+  &__empty {
+    padding: 28px 12px;
+    border: 1px dashed $border;
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+
+    button {
+      min-height: 38px;
+      border: 1px solid $border;
+      border-radius: 10px;
+      background: $surface;
+      color: $ink;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition:
+        border-color 160ms ease,
+        background 160ms ease;
+
+      &:hover:not(:disabled) {
+        border-color: $accent;
+        background: #fff8eb;
+      }
+
+      &:focus-visible {
+        outline: 3px solid rgba($accent, 0.28);
+        outline-offset: 2px;
+      }
+
+      &:disabled {
+        cursor: wait;
+        opacity: 0.55;
+      }
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .saved-locations {
+    max-height: none;
+
+    &__list {
+      max-height: 420px;
+    }
+  }
+}

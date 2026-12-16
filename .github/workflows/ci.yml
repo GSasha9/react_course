@@ -23,3 +23,23 @@ jobs:
       - run: pnpm format
       - run: pnpm coverage
       - run: pnpm build
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/functional-components_GSasha9'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    if: github.ref == 'refs/heads/functional-components_GSasha9'
+    needs: check
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

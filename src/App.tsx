@@ -1,20 +1,83 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import SearchPanel from './components/SearchPanel/SearchPanel';
+import { useState } from 'react';
+import './App.scss';
+import WeatherCard from './components/WeatherCard/WeatherCard';
+import ErrorComponent from './components/ErrorComponent/ErrorComponent';
+import Loading from './components/Loading/Loading';
+import SavedLocations from './components/SavedLocations/SavedLocations';
+import { createWeatherId } from './utils/createWeatherId';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
+import ErrorBoundaryTestTrigger from './components/ErrorBoundary/ErrorBoundaryTestTrigger';
+import { useSavedLocations } from './hooks/useSavedLocations/useSavedLocations';
+import { useWeatherSearch } from './hooks/useWeatherSearch/useWeatherSearch';
+
 export function App() {
+  const [city, setCity] = useState('');
+
+  const {
+    searchedCity,
+    currentLocation,
+    units,
+    searchedUnits,
+    setUnits,
+    data,
+    loading,
+    errorMessage,
+    searchWeather,
+  } = useWeatherSearch();
+
+  const { savedLocations, dispatch, saveLocation } = useSavedLocations();
+
+  function handleSaveLocation() {
+    if (!currentLocation || !data || !searchedUnits) return;
+
+    saveLocation(currentLocation, data, searchedUnits);
+  }
+
+  const currentSavedId =
+    currentLocation && data && searchedUnits
+      ? createWeatherId(
+          currentLocation.name,
+          currentLocation.latitude,
+          currentLocation.longitude,
+          searchedUnits,
+          data.current.temperature_2m,
+          data.current.weather_code,
+          data.current.time,
+        )
+      : null;
+
+  const isCurrentLocationSaved =
+    currentSavedId !== null && savedLocations.some((location) => location.id === currentSavedId);
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ErrorBoundary>
+      <main className="app">
+        <div className="app__layout">
+          <section className="app__panel">
+            <h1 className="app__title">Weather Dashboard</h1>
+            <SearchPanel
+              city={city}
+              setCity={setCity}
+              unit={units}
+              setUnit={setUnits}
+              onSearch={searchWeather}
+            />
+            {loading && <Loading />}
+            {!loading && data && (
+              <WeatherCard
+                city={searchedCity}
+                weatherData={data}
+                isSaved={isCurrentLocationSaved}
+                onSave={handleSaveLocation}
+              />
+            )}
+            {errorMessage && <ErrorComponent errorMessage={errorMessage} />}
+          </section>
+
+          <SavedLocations locations={savedLocations} dispatch={dispatch} />
+        </div>
+        <ErrorBoundaryTestTrigger />
+      </main>
+    </ErrorBoundary>
   );
 }

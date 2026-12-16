@@ -1,0 +1,43 @@
+@use '../../styles/variables' as *;
+
+.units-selector {
+  position: relative;
+  width: 100%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid $muted;
+    border-bottom: 2px solid $muted;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  &__control {
+    width: 100%;
+    min-height: 48px;
+    appearance: none;
+    padding: 0 42px 0 14px;
+    border: 1px solid $border;
+    border-radius: 12px;
+    color: $ink;
+    background: $white;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+
+    &:focus {
+      border-color: $accent;
+      box-shadow: 0 0 0 3px rgba($accent, 0.16);
+    }
+
+    option {
+      color: $ink;
+      background: $white;
+    }
+  }
+}
