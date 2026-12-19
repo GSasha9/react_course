@@ -23,3 +23,27 @@
 - **Decision & justification:** Sass — «легче описывать стили дочерних, использовать переменные»; Sass Modules — «расширяемость и поддерживаемость».
 - **Concepts explained:** Sass Modules scope component class names; `global.scss` applies app-wide base styles, while the root layout module handles its own layout and navigation.
 - **TODO:** Extend component styles as routes are implemented; no specific visual direction was chosen. The full `pnpm build` is currently blocked by the unused `router` variable in `src/app/router.tsx`, and `App.test.tsx` renders `App` without router context.
+
+## 2026-12-16 — Character search bar styles
+
+- **Did:** Added scoped Sass Module styles for the character search form, input, submit button, keyboard focus states, and narrow-screen layout.
+- **Options considered:** A shared global search stylesheet versus component-local Sass Module styles. The existing app uses Sass Modules and a shared color palette, so the criteria were visual consistency and style isolation.
+- **Decision & justification:** Sass Module styles were added for the search bar and aligned with the existing shared colors, layout spacing, borders, and focus behavior.
+- **Concepts explained:** Component styles can reuse global Sass variables while remaining scoped to the component; the submit button type and accessible input label improve form semantics.
+- **TODO:** Verify the styles in the running app and adjust the visual direction later if the project gains a specific design reference.
+
+## 2026-12-19 — Character list and Home route styles
+
+- **Did:** Added scoped Sass Module styles for an adaptive character list and the Home route page layout.
+- **Options considered:** A fixed two-column grid, a vertical card list, or an adaptive 3-column/2-column/1-column grid. The criteria were readability, use of available width, and behavior on smaller screens.
+- **Decision & justification:** The student chose an adaptive grid that uses three columns on wide screens and collapses to two or one column on narrower screens.
+- **Concepts explained:** CSS Grid provides the responsive columns, while a shared Sass Module keeps list styles scoped and semantic list markup improves structure.
+- **TODO:** Verify the grid at several viewport widths and adjust card internals if their content becomes cramped.
+
+## 2026-12-19 — Character pagination styles
+
+- **Did:** Added a scoped Sass Module for the character pagination, including prev/next controls, page states, ellipsis styling, disabled controls, keyboard focus, and a narrow-screen layout.
+- **Options considered:** Compact pills, a card-style toolbar, or text prev/next controls. The criteria were consistency with existing cards and the global palette, readability, mobile behavior, and accessible focus states.
+- **Decision & justification:** Declined by student — chose Text prev/next but did not provide a reason. Justification still owed.
+- **Concepts explained:** A pagination nav can combine textual prev/next controls with a separate page list; SCSS Modules keep the styles scoped, and `disabled` communicates unavailable navigation.
+- **TODO:** Add the student's one-line justification for this choice, and connect prev/next controls to URL pagination behavior during routing implementation.
