@@ -47,3 +47,11 @@
 - **Decision & justification:** Declined by student — chose Text prev/next but did not provide a reason. Justification still owed.
 - **Concepts explained:** A pagination nav can combine textual prev/next controls with a separate page list; SCSS Modules keep the styles scoped, and `disabled` communicates unavailable navigation.
 - **TODO:** Add the student's one-line justification for this choice, and connect prev/next controls to URL pagination behavior during routing implementation.
+
+## 2026-12-20 — About page styles
+
+- **Did:** Added a scoped Sass Module for the About route and restyled the author information and course link.
+- **Options considered:** A simple card, a split hero block, or an unframed compact section. The criteria were visual consistency with existing surfaces, readability, responsive behavior, and focused attention on the course link.
+- **Decision & justification:** Declined by student — chose a simple card with text and a button-style course link but gave no reason. Justification still owed.
+- **Concepts explained:** A local SCSS Module scopes page styles, shared color variables keep the palette consistent, and an external course link should use an anchor instead of router navigation.
+- **TODO:** Add the student's one-line justification for the simple-card style and verify the page across desktop and mobile widths.
