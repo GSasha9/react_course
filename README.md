@@ -27,6 +27,16 @@ About, 404), unit tests, and **end-to-end tests** (Playwright, introduced in thi
 4. **Open a pull request from your branch into `routing`** in your repository. That PR is what gets
    reviewed.
 
+## GitHub Pages deployment
+
+The GitHub Actions workflow publishes pushes to `routing_GSasha9` and can also be started manually from
+the Actions tab. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub
+Actions**. The Pages build uses the `/react_course/` base path and includes a `404.html` fallback for React
+Router routes; the normal local build remains rooted at `/` for local tests.
+
+After a successful deployment, the site is available at
+<https://gsasha9.github.io/react_course/>.
+
 ### Branch rules
 
 - Working branches are named **`{module_name}_{github_account}`** — here
