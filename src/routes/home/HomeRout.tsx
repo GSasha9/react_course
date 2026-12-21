@@ -11,6 +11,7 @@ import CharacterPagination from '../../features/characters/components/CharacterP
 import { useSearchParams } from 'react-router';
 
 export default function HomeRout() {
+  const [query, setQuery] = useState<string>('');
   const [searchQuery, setSerchQuery] = useState<string>('');
   const [searchResponse, setSearchResponse] = useState<characterApiResponse | null>(null);
   const [searchResult, setSearchResult] = useState<Character[] | []>([]);
@@ -35,8 +36,14 @@ export default function HomeRout() {
 
   function handleSearch(query: string) {
     setSerchQuery(query);
+
     setSerachParams((prev) => {
-      prev.set('search', query);
+      if (query === '') {
+        prev.delete('search');
+      } else {
+        prev.set('search', query);
+      }
+
       prev.set('page', '1');
       return prev;
     });
@@ -44,11 +51,7 @@ export default function HomeRout() {
 
   return (
     <section className={styles.page}>
-      <CharacterSearchBar
-        searchQuery={searchQuery}
-        setSearchQuery={setSerchQuery}
-        handleSearch={handleSearch}
-      />
+      <CharacterSearchBar query={query} setQuery={setQuery} handleSearch={handleSearch} />
       <CharacterList data={searchResult}></CharacterList>
       {searchResponse && (
         <CharacterPagination

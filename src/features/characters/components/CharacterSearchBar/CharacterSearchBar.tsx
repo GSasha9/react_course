@@ -1,31 +1,27 @@
 import styles from './CharacterSearchBar.module.scss';
 
 interface CharacterSearchBarProps {
-  searchQuery: string;
-  setSearchQuery: (query: string) => void;
+  query: string;
+  setQuery: (query: string) => void;
   handleSearch: (query: string) => void;
 }
 
-function CharacterSearchBar({
-  searchQuery,
-  setSearchQuery,
-  handleSearch,
-}: CharacterSearchBarProps) {
+function CharacterSearchBar({ query, setQuery, handleSearch }: CharacterSearchBarProps) {
   return (
     <form
       className={styles.searchBar}
       onSubmit={(e) => {
         e.preventDefault();
-        handleSearch(searchQuery);
+        handleSearch(query);
       }}
     >
       <input
         className={styles.input}
         type="text"
-        value={searchQuery}
+        value={query}
         placeholder="Search characters"
         aria-label="Search characters"
-        onChange={(e) => setSearchQuery(e.target.value)}
+        onChange={(e) => setQuery(e.target.value)}
       />
       <button className={styles.button} type="submit">
         Search

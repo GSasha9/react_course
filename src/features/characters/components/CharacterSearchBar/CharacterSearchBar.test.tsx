@@ -8,11 +8,7 @@ describe('CharacterSearchBar', () => {
     const handleSearch = vi.fn();
 
     const { rerender } = render(
-      <CharacterSearchBar
-        searchQuery=""
-        setSearchQuery={setSearchQuery}
-        handleSearch={handleSearch}
-      />,
+      <CharacterSearchBar query="" setQuery={setSearchQuery} handleSearch={handleSearch} />,
     );
 
     fireEvent.change(screen.getByRole('textbox', { name: 'Search characters' }), {
@@ -21,11 +17,7 @@ describe('CharacterSearchBar', () => {
     expect(setSearchQuery).toHaveBeenCalledWith('Rick');
 
     rerender(
-      <CharacterSearchBar
-        searchQuery="Rick"
-        setSearchQuery={setSearchQuery}
-        handleSearch={handleSearch}
-      />,
+      <CharacterSearchBar query="Rick" setQuery={setSearchQuery} handleSearch={handleSearch} />,
     );
     fireEvent.click(screen.getByRole('button', { name: 'Search' }));
 
