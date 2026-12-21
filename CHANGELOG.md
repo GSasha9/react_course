@@ -55,3 +55,11 @@
 - **Decision & justification:** Declined by student — chose a simple card with text and a button-style course link but gave no reason. Justification still owed.
 - **Concepts explained:** A local SCSS Module scopes page styles, shared color variables keep the palette consistent, and an external course link should use an anchor instead of router navigation.
 - **TODO:** Add the student's one-line justification for the simple-card style and verify the page across desktop and mobile widths.
+
+## 2026-12-20 — Unit test strategy
+
+- **Did:** Selected the RTL test scope and prepared to add component and route-level unit tests.
+- **Options considered:** Isolated component tests, integration tests of routing and components together, or a hybrid. The criteria were route context, real navigation behavior, mock complexity, and coverage.
+- **Decision & justification:** The student chose integration RTL tests of routing and components together to check real transitions and how components work inside routes.
+- **Concepts explained:** RTL tests focus on accessible roles and visible behavior; MemoryRouter or createMemoryRouter supplies route context without changing the browser URL.
+- **TODO:** Add simple component tests and route integration coverage; exclude API and Playwright test suites.

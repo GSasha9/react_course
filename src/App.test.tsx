@@ -1,18 +1,19 @@
 import { render, screen } from '@testing-library/react';
+import RootLayout from './app/layouts/RootLayout';
 import { MemoryRouter } from 'react-router';
-import { App } from './App';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
 describe('App', () => {
-  it('renders the main navigation', () => {
+  it('renders nav menu', () => {
     render(
       <MemoryRouter>
-        <App />
+        <RootLayout />
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'About' })).toBeInTheDocument();
+    const homeLink = screen.getByRole('link', { name: 'Home' });
+    const aboutLink = screen.getByRole('link', { name: 'About' });
+
+    expect(homeLink).toBeInTheDocument();
+    expect(aboutLink).toBeInTheDocument();
   });
 });
