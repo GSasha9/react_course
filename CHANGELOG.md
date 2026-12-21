@@ -79,3 +79,19 @@
 - **Decision & justification:** The test is integration-aligned within the existing RTL strategy and checks the user-visible 404 content plus the SPA return link.
 - **Concepts explained:** `MemoryRouter` supplies routing context for `Link`, and RTL role queries verify the accessible heading and navigation link.
 - **TODO:** Add a route-level or Playwright test later to verify that unknown URLs render this component.
+
+## 2026-12-21 — GitHub Pages deployment method
+
+- **Did:** Added a GitHub Actions Pages workflow and a dedicated Pages build mode with a matching React Router basename.
+- **Options considered:** A GitHub Actions workflow that publishes after push, or a local `gh-pages` package command. Criteria: automation, repeatability, and setup overhead. Reading: `docs/TASK.md` → Technical Requirements and GitHub Pages publishing-source documentation.
+- **Decision & justification:** Declined by student — chose a GitHub Actions workflow but gave no reason. Justification still owed.
+- **Concepts explained:** GitHub Pages needs a static build output; its project-site URL includes the repository name, so Vite's asset base and React Router's basename must use the same prefix.
+- **TODO:** Add the student's one-line justification, enable GitHub Actions as the Pages source, push the branch, confirm the deployment, and resolve the existing E2E smoke-test heading mismatch.
+
+## 2026-12-21 — GitHub Pages SPA fallback
+
+- **Did:** Configured the workflow to copy the Pages build's `index.html` to `404.html`; browser-checked a deep link under a simulated GitHub Pages project path.
+- **Options considered:** Copy `index.html` to `404.html`, or use a redirect shim to preserve the requested path. Criteria: setup simplicity and preserving the original URL without an intermediate redirect. Reading: `docs/TASK.md` → Technical Requirements and GitHub Pages custom 404 documentation.
+- **Decision & justification:** Copy `index.html` to `404.html` because “Проще реализовать”.
+- **Concepts explained:** A custom `404.html` lets GitHub Pages return the SPA entry point for unknown static paths; React Router can then interpret the unchanged path even though Pages returns an HTTP 404 response.
+- **TODO:** Verify direct route loading on the published GitHub Pages site.
