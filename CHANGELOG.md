@@ -120,3 +120,19 @@
 - **Concepts explained:** E2E tests should assert user-visible behavior; pagination should update the URL to `?page=2`; the tests should check visible results for search and 404 rather than internal implementation details.
 - **TODO:** Implement the detail route and interactions; then choose inline locators or a page-object/helper and add the four Playwright scenarios.
   **2026-12-21 — Note:** `CHANGELOG.md` was edited directly by the student (not through the AI-maintained record).
+
+## 2026-12-21 — Fix 404 route import casing
+
+- **Did:** Identified the mismatch between the lowercase router import and uppercase tracked directory; the interim import edit was superseded by standardizing the tracked directory to lowercase.
+- **Options considered:** Match the import to the tracked `Page404` directory, or rename the directory to lowercase. Criteria: consistency with Git-tracked paths and reliable module resolution on case-sensitive systems.
+- **Decision & justification:** Declined by student — chose to update the import casing but gave no reason. Justification still owed.
+- **Concepts explained:** macOS filesystems can resolve paths despite casing mismatches that fail on Linux CI.
+- **TODO:** Superseded by the directory-casing decision below.
+
+## 2026-12-21 — Normalize 404 directory casing
+
+- **Did:** Standardized the 404 directory, tracked paths, and imports to lowercase after finding the checkout and Git index used different casing.
+- **Options considered:** Standardize all 404 paths as `Page404` or as `page404`. Criteria: consistent resolution in the current checkout, Git, and case-sensitive CI.
+- **Decision & justification:** Declined by student — chose lowercase `page404` but gave no reason. Justification still owed.
+- **Concepts explained:** TypeScript can include one file twice under differently-cased paths, producing TS1261 on case-insensitive filesystems.
+- **TODO:** None; the production build and test suite pass.
