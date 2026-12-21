@@ -63,3 +63,19 @@
 - **Decision & justification:** The student chose integration RTL tests of routing and components together to check real transitions and how components work inside routes.
 - **Concepts explained:** RTL tests focus on accessible roles and visible behavior; MemoryRouter or createMemoryRouter supplies route context without changing the browser URL.
 - **TODO:** Add simple component tests and route integration coverage; exclude API and Playwright test suites.
+
+## 2026-12-21 — 404 page styles
+
+- **Did:** Added a scoped Sass Module for the 404 route and styled the error message as a full-screen page hero with a link to the catalog.
+- **Options considered:** A centered card, a full-screen error hero, or a compact page panel. The criteria were readability, consistency with the rest of the app, and responsive behavior.
+- **Decision & justification:** The student chose a full-screen error hero because “it is clearer and better matches the overall style of the app.”
+- **Concepts explained:** A route-local Sass Module can scope a distinct page layout, while React Router's `Link` keeps the return navigation inside the SPA.
+- **TODO:** Verify the 404 layout at desktop and mobile widths and check it in Playwright navigation tests.
+
+## 2026-12-21 — 404 page test
+
+- **Did:** Added an RTL component test for the 404 route.
+- **Options considered:** A text-only render test or a focused behavioral test covering the heading, description, and return link. The criteria were route component behavior and accessible markup.
+- **Decision & justification:** The test is integration-aligned within the existing RTL strategy and checks the user-visible 404 content plus the SPA return link.
+- **Concepts explained:** `MemoryRouter` supplies routing context for `Link`, and RTL role queries verify the accessible heading and navigation link.
+- **TODO:** Add a route-level or Playwright test later to verify that unknown URLs render this component.
