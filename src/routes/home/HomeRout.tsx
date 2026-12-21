@@ -17,10 +17,22 @@ export default function HomeRout() {
   const [searchResult, setSearchResult] = useState<Character[] | []>([]);
   const [searchParams, setSerachParams] = useSearchParams();
   const [errorMessage, setErrorMessage] = useState<string>('');
-  const currentPage = searchParams.get('page') ?? '1';
+  const currentPage = searchParams.get('page');
   const searchQuery = searchParams.get('search') ?? '';
 
   useEffect(() => {
+    if (!currentPage) {
+      setSerachParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.set('page', '1');
+          return next;
+        },
+        { replace: true },
+      );
+
+      return;
+    }
     const fetchCharacters = async () => {
       try {
         const data = await searchCharacters(currentPage, searchQuery);
@@ -31,8 +43,9 @@ export default function HomeRout() {
       } catch (error) {
         if (error instanceof Error) {
           setErrorMessage(error.message);
+        } else {
+          setErrorMessage('Something went wrong');
         }
-        setErrorMessage('Something went wrong');
       }
     };
 
@@ -66,7 +79,9 @@ export default function HomeRout() {
           setSearchParams={setSerachParams}
         />
       )}
-      {errorMessage && <ErrorComponent errorMessage={errorMessage} />}
+      {errorMessage && (
+        <ErrorComponent errorMessage={errorMessage} setErrorMessage={setErrorMessage} />
+      )}
     </section>
   );
 }

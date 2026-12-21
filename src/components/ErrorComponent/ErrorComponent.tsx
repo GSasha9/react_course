@@ -3,9 +3,10 @@ import styles from './ErrorComponent.module.scss';
 
 interface ErrorComponentProps {
   errorMessage: string;
+  setErrorMessage: (string: string) => void;
 }
 
-function ErrorComponent({ errorMessage }: ErrorComponentProps) {
+function ErrorComponent({ errorMessage, setErrorMessage }: ErrorComponentProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ function ErrorComponent({ errorMessage }: ErrorComponentProps) {
   }, [errorMessage]);
 
   function closeDialog() {
+    setErrorMessage('');
     dialogRef.current?.close();
   }
 

@@ -10,6 +10,6 @@ describe('AboutRoute', () => {
     ).toBeInTheDocument();
 
     const courseLink = screen.getByRole('link', { name: 'Explore the React course' });
-    expect(courseLink).toHaveAttribute('href', 'https://rs.school/courses/reactjs/');
+    expect(courseLink).toHaveAttribute('href', 'https://rs.school/courses/reactjs');
   });
 });

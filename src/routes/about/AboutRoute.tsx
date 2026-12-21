@@ -10,7 +10,7 @@ export default function AboutRoute() {
         <p className={styles.description}>Welcome to my React character catalog.</p>
         <a
           className={styles.courseLink}
-          href="https://rs.school/courses/reactjs/"
+          href="https://rs.school/courses/reactjs"
           target="_blank"
           rel="noreferrer"
         >
