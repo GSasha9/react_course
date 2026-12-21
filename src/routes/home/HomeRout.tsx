@@ -9,14 +9,16 @@ import type {
 import styles from './HomeRout.module.scss';
 import CharacterPagination from '../../features/characters/components/CharacterPagination/CharacterPagination';
 import { useSearchParams } from 'react-router';
+import ErrorComponent from '../../components/ErrorComponent/ErrorComponent';
 
 export default function HomeRout() {
   const [query, setQuery] = useState<string>('');
-  const [searchQuery, setSerchQuery] = useState<string>('');
   const [searchResponse, setSearchResponse] = useState<characterApiResponse | null>(null);
   const [searchResult, setSearchResult] = useState<Character[] | []>([]);
   const [searchParams, setSerachParams] = useSearchParams();
+  const [errorMessage, setErrorMessage] = useState<string>('');
   const currentPage = searchParams.get('page') ?? '1';
+  const searchQuery = searchParams.get('search') ?? '';
 
   useEffect(() => {
     const fetchCharacters = async () => {
@@ -27,7 +29,10 @@ export default function HomeRout() {
           setSearchResult(data.results);
         }
       } catch (error) {
-        console.error(error);
+        if (error instanceof Error) {
+          setErrorMessage(error.message);
+        }
+        setErrorMessage('Something went wrong');
       }
     };
 
@@ -35,7 +40,7 @@ export default function HomeRout() {
   }, [currentPage, searchQuery]);
 
   function handleSearch(query: string) {
-    setSerchQuery(query);
+    setQuery(query);
 
     setSerachParams((prev) => {
       if (query === '') {
@@ -61,6 +66,7 @@ export default function HomeRout() {
           setSearchParams={setSerachParams}
         />
       )}
+      {errorMessage && <ErrorComponent errorMessage={errorMessage} />}
     </section>
   );
 }

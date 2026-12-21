@@ -3,7 +3,7 @@ import RootLayout from './layouts/RootLayout';
 import HomeLayout from '../routes/home/HomeLayout';
 import HomeRout from '../routes/home/HomeRout';
 import AboutRoute from '../routes/about/AboutRoute';
-import { Page404 } from '../routes/Page404/Page404';
+import { Page404 } from '../routes/page404/Page404';
 
 const router = createBrowserRouter(
   [

@@ -95,3 +95,28 @@
 - **Decision & justification:** Copy `index.html` to `404.html` because “Проще реализовать”.
 - **Concepts explained:** A custom `404.html` lets GitHub Pages return the SPA entry point for unknown static paths; React Router can then interpret the unchanged path even though Pages returns an HTTP 404 response.
 - **TODO:** Verify direct route loading on the published GitHub Pages site.
+
+## 2026-12-21 — Error component styles
+
+- **Did:** Added scoped Sass Module styles for the error dialog and connected the component to the module.
+- **Options considered:** A centered modal card, a compact top panel, or a full-screen information block. Criteria: error visibility and how much of the interface the error state should block.
+- **Decision & justification:** The student chose a compact top panel because “заметность ошибки без полного блокирования интерфейса”.
+- **Concepts explained:** A native `<dialog>` can be styled as a top-overlay panel with Sass Module classes, while `::backdrop` controls the dimming behind it.
+- **TODO:** Verify dialog positioning and mobile layout in the running app.
+
+## 2026-12-21 — E2E URL schema
+
+- **Did:** Recorded the decision to defer the URL schema for list state and selected details.
+- **Options considered:** Query parameters (for example, `?page=2&details=1`) versus path parameters (for example, `/:page/:id`). Criteria: shareable links, back/forward behavior, and keeping the visible state aligned with the URL. Reading: `docs/router.md` → Basic Routing and Hooks (`useSearchParams`, `useParams`).
+- **Decision & justification:** Deferred by student because the URL schema should be chosen after clarifying how list state and selected details will be represented. This avoids committing to route-dependent E2E assertions before deciding between query parameters and path parameters. The choice should prioritize shareable URLs, predictable browser back/forward navigation, and synchronization between the URL and visible application state.
+- **Concepts explained:** URL values can make the current page, search, and selected detail addressable and navigable with browser history.
+- **TODO:** Choose the URL schema before writing assertions that depend on detail routing.
+
+## 2026-12-21 — E2E test plan and structure
+
+- **Did:** Outlined the four required E2E journeys; no Playwright specs were added because the detail route and interactions are not implemented yet.
+- **Options considered:** Inline role-based locators in separate tests versus a reusable page-object/helper. Criteria: readability, reuse, and locator maintenance. Required journeys: pagination, opening/closing a detail, search, and 404. Reading: `docs/README.md` → Playwright.
+- **Decision & justification:** Deferred by student — choose the test structure after the detail page is implemented.
+- **Concepts explained:** E2E tests should assert user-visible behavior; pagination should update the URL to `?page=2`; the tests should check visible results for search and 404 rather than internal implementation details.
+- **TODO:** Implement the detail route and interactions; then choose inline locators or a page-object/helper and add the four Playwright scenarios.
+  **2026-12-21 — Note:** `CHANGELOG.md` was edited directly by the student (not through the AI-maintained record).
