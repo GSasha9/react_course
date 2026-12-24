@@ -1,13 +1,18 @@
-import RootLayout from './app/layouts/RootLayout';
+import { useEffect, useState } from 'react';
+import { RouterProvider } from 'react-router-dom';
+import router from './app/router';
+import { ThemeContext, type ThemeContextType } from './context/ThemeContext/ThemeContext';
 
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole Mini-shop here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
 export function App() {
-  return <RootLayout />;
+  const [theme, setTheme] = useState<ThemeContextType>('light');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme }}>
+      <RouterProvider router={router} />
+    </ThemeContext.Provider>
+  );
 }

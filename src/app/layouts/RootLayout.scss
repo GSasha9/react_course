@@ -40,6 +40,22 @@
   }
 }
 
+.app-header__theme-toggle {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+  }
+}
+
 .app-main {
   flex: 1;
   width: 100%;
@@ -68,5 +84,35 @@
 
   .app-header__link {
     padding-inline: 0.65rem;
+  }
+
+  .app-header__theme-toggle {
+    padding-inline: 0.65rem;
+  }
+}
+
+html[data-theme='dark'] {
+  .app-header {
+    border-color: #334155;
+    background: rgb(15 23 42 / 0.92);
+  }
+
+  .app-header__link {
+    color: #cbd5e1;
+
+    &:hover,
+    &.active {
+      background: #1e3a8a;
+      color: #bfdbfe;
+    }
+  }
+
+  .app-header__theme-toggle {
+    border-color: #475569;
+  }
+
+  .app-footer {
+    border-color: #334155;
+    color: #94a3b8;
   }
 }

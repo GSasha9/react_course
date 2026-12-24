@@ -21,12 +21,22 @@ html {
   min-height: 100%;
 }
 
+html[data-theme='dark'] {
+  color-scheme: dark;
+  color: #e2e8f0;
+  background: #0f172a;
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background:
     radial-gradient(circle at top left, rgb(219 234 254 / 0.72), transparent 24rem), #f4f7fb;
+}
+
+html[data-theme='dark'] body {
+  background: #0f172a;
 }
 
 button,

@@ -123,3 +123,14 @@
     margin-top: auto;
   }
 }
+
+html[data-theme='dark'] .catalog-card {
+  border-color: #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+
+  .catalog-card__image,
+  .catalog-card__quantity {
+    background: #0f172a;
+  }
+}

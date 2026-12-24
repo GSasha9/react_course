@@ -55,3 +55,11 @@
 - **Decision & justification:** Deferred by student — пока просто реализуй интерфейс.
 - **Concepts explained:** A card-local quantity state can provide the control now; it must later be connected to Redux or passed to the cart action if the quantity is meant to persist in the shared cart.
 - **TODO:** Connect the quantity value to the cart action and Redux store when cart item shape and integration are implemented.
+
+## 2026-12-24 — Choosing Context for the theme
+
+- **Did:** Added a header theme toggle using React Context, provided the context around the routed app, and applied dark-theme styles through an HTML data attribute.
+- **Options considered:** React Context or the global store; weighed theme state complexity, number of values, and how frequently consumers need updates. Reading: `docs/context-api.md` — Understanding Context API; `docs/TASK.md` — Features 5–6.
+- **Decision & justification:** «для установки темы я использую useContext потому что у меня нет сложного обновления состояния, есть только два значения темная и светлая тема».
+- **Concepts explained:** Context shares theme state with the routed header; the `useEffect` syncs the selected theme to an HTML data attribute for app-wide styles.
+- **TODO:** Add focused tests for theme context and toggle behavior.
