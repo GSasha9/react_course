@@ -1,9 +1,9 @@
-import type { Product } from '../../api/catalogApi';
+import type { CartItem } from '../../../../app/store';
 import CatalogCard from '../CatalogCard/CatalogCard';
 import './CatalogList.scss';
 
 interface CatalogListProps {
-  items: Product[];
+  items: CartItem[];
 }
 
 function CatalogList({ items }: CatalogListProps) {

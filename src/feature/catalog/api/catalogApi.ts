@@ -23,8 +23,5 @@ export async function getProducts() {
   if (!data) {
     throw new Error('Data not found');
   }
-
-  console.log(data);
-
   return data;
 }
