@@ -18,6 +18,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mini-shop — RS React Task 3</title>
+    <script>
+      const redirect = sessionStorage.getItem('github-pages-redirect');
+      if (redirect !== null) {
+        sessionStorage.removeItem('github-pages-redirect');
+        const target = new URL(redirect, window.location.origin);
+        if (
+          target.origin === window.location.origin &&
+          (target.pathname === '/react_course' || target.pathname.startsWith('/react_course/'))
+        ) {
+          window.history.replaceState(null, '', `${target.pathname}${target.search}${target.hash}`);
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
