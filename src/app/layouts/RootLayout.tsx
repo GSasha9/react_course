@@ -28,7 +28,9 @@ function RootLayout() {
             Cart
             {cart.totalItemsCount > 0 && (
               <span className="app-header__cart-badge">
-                <span className="app-header__cart-badge-count">{cart.totalItemsCount} items</span>
+                <span className="app-header__cart-badge-count" data-testid="cart-badge-count">
+                  {cart.totalItemsCount} items
+                </span>
                 <span className="app-header__cart-badge-price">${cart.totalPrice.toFixed(2)}</span>
               </span>
             )}
