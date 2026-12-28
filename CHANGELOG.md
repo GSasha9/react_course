@@ -71,3 +71,11 @@
 - **Decision & justification:** Immediate Redux updates and remove at 1 — «так легче управлять состоянием».
 - **Concepts explained:** `itemQuantityChanged` sets the cart quantity; `itemDeleted` handles removing the last unit.
 - **TODO:** Manually verify add, increment, decrement, and removal transitions in the app.
+
+## 2026-12-28 — Choosing the RTL component-test approach
+
+- **Did:** Chose a mixed strategy and added RTL coverage for catalog rendering/cart actions, `CatalogRout` with a stabilized product response, `CartRout` behaviors, `RootLayout` navigation/theme/cart summary, and `App` theme propagation to the document root. Verified 8 tests pass; coverage is 93.06% statements, 77.14% branches, 95.12% functions, and 95.4% lines.
+- **Options considered:** Isolated component tests with mocked providers, tests using real providers/store with stabilized network responses, or a combination by component. Weighed fast diagnosis and isolation against checking real provider interactions and setup cost. Reading: [docs/README.md](./docs/README.md) — Vitest and React Testing Library; [docs/TASK.md](./docs/TASK.md) — Feature 8.
+- **Decision & justification:** «простые компоненты тестировать изолированно для быстрой диагностики, а компоненты, зависящие от Redux, router или context, — с настоящими провайдерами и стабилизированными сетевыми запросами, чтобы проверить их реальное взаимодействие».
+- **Concepts explained:** Isolated tests narrow failures; real providers exercise component integration. API-module and Playwright tests are outside the requested scope.
+- **TODO:** No remaining work in the requested scope. API-module and Playwright tests remain excluded as requested.
