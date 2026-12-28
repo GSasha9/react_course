@@ -38,15 +38,28 @@ const cartSlice = createSlice({
 
       if (!existingItem) return;
 
-      state.items.filter((el) => el.id !== action.payload);
+      state.items = state.items.filter((el) => el.id !== action.payload);
+      state.totalItemsCount -= existingItem.quantity;
+      state.totalPrice -= existingItem.quantity * existingItem.price;
+    },
+    itemQuantityChanged(state, action: PayloadAction<{ id: Product['id']; quantity: number }>) {
+      const existingItem = state.items.find((el) => el.id === action.payload.id);
+
+      if (!existingItem) return;
+
+      existingItem.quantity = Math.max(1, action.payload.quantity);
+      state.totalItemsCount = state.items.reduce((total, item) => total + item.quantity, 0);
+      state.totalPrice = state.items.reduce((total, item) => total + item.quantity * item.price, 0);
     },
     clearCart(state) {
       state.items = [];
+      state.totalItemsCount = 0;
+      state.totalPrice = 0;
     },
   },
 });
 
-export const { itemAdded, itemDeleted, clearCart } = cartSlice.actions;
+export const { itemAdded, itemDeleted, itemQuantityChanged, clearCart } = cartSlice.actions;
 export default cartSlice.reducer;
 
 export const store = configureStore({

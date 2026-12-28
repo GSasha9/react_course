@@ -20,9 +20,9 @@ function CatalogRout() {
     getProductList();
   }, []);
 
-  const items = products.map((el) => {
-    const quantity = cart.items.find((item) => el.id === item.id)?.quantity ?? 1;
-    return { ...el, quantity };
+  const items = products.map((product) => {
+    const quantity = cart.items.find((item) => product.id === item.id)?.quantity ?? 0;
+    return { ...product, quantity };
   });
 
   return <CatalogList items={items} />;

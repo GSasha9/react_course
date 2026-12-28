@@ -63,3 +63,11 @@
 - **Decision & justification:** «для установки темы я использую useContext потому что у меня нет сложного обновления состояния, есть только два значения темная и светлая тема».
 - **Concepts explained:** Context shares theme state with the routed header; the `useEffect` syncs the selected theme to an HTML data attribute for app-wide styles.
 - **TODO:** Add focused tests for theme context and toggle behavior.
+
+## 2026-12-27 — Switching catalog cards to cart quantity controls
+
+- **Did:** Replaced the separate in-cart count and local add-quantity stepper with an add button for products outside the cart and immediate Redux-backed quantity controls for products already in it; decreasing from 1 removes the product.
+- **Options considered:** Update the store immediately on each quantity click or stage changes for a separate confirmation; remove the item when decreasing from 1 or keep a minimum quantity of 1. Weighed immediate cart-summary updates and the behavior of the last decrement. Reading: [docs/TASK.md](./docs/TASK.md) — Feature 3; [docs/state-management.md](./docs/state-management.md) — Redux Toolkit guide.
+- **Decision & justification:** Immediate Redux updates and remove at 1 — «так легче управлять состоянием».
+- **Concepts explained:** `itemQuantityChanged` sets the cart quantity; `itemDeleted` handles removing the last unit.
+- **TODO:** Manually verify add, increment, decrement, and removal transitions in the app.

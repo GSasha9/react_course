@@ -2,6 +2,8 @@ import { useContext } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { ThemeContext } from '../../context/ThemeContext/ThemeContext';
 import './RootLayout.scss';
+import { useSelector } from 'react-redux';
+import type { RootState } from '../store';
 
 function RootLayout() {
   const themeContext = useContext(ThemeContext);
@@ -12,6 +14,7 @@ function RootLayout() {
 
   const { theme, setTheme } = themeContext;
   const nextTheme = theme === 'light' ? 'dark' : 'light';
+  const cart = useSelector((state: RootState) => state.cart);
 
   return (
     <>
@@ -21,8 +24,14 @@ function RootLayout() {
           <NavLink className="app-header__link" to="/">
             Catalog
           </NavLink>
-          <NavLink className="app-header__link" to="/">
+          <NavLink className="app-header__link" to="/cart">
             Cart
+            {cart.totalItemsCount > 0 && (
+              <span className="app-header__cart-badge">
+                <span className="app-header__cart-badge-count">{cart.totalItemsCount} items</span>
+                <span className="app-header__cart-badge-price">${cart.totalPrice.toFixed(2)}</span>
+              </span>
+            )}
           </NavLink>
           <button
             className="app-header__theme-toggle"

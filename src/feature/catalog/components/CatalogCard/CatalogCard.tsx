@@ -1,27 +1,82 @@
 import { useDispatch } from 'react-redux';
 import './CatalogCard.scss';
-import { itemAdded, type CartItem } from '../../../../app/store';
-import { useState } from 'react';
+import {
+  itemAdded,
+  itemDeleted,
+  itemQuantityChanged,
+  type AppDispatch,
+  type CartItem,
+} from '../../../../app/store';
 
 interface CatalogCardProps {
   item: CartItem;
 }
 
-function CatalogCard({ item }: CatalogCardProps) {
-  const [quantity, setQuantity] = useState<number>(1);
+interface CatalogCardActionsProps {
+  item: CartItem;
+  onAdd: () => void;
+  onDecrease: () => void;
+  onIncrease: () => void;
+}
 
-  const dispatch = useDispatch();
+function CatalogCardActions({ item, onAdd, onDecrease, onIncrease }: CatalogCardActionsProps) {
+  if (item.quantity === 0) {
+    return (
+      <button className="catalog-card__button" type="button" onClick={onAdd}>
+        Add to cart
+      </button>
+    );
+  }
+
+  return (
+    <div className="catalog-card__quantity">
+      <button
+        className="catalog-card__quantity-button"
+        type="button"
+        aria-label={`Decrease ${item.title} quantity`}
+        onClick={onDecrease}
+      >
+        -
+      </button>
+
+      <output
+        className="catalog-card__quantity-value"
+        aria-label={`Quantity in cart: ${item.quantity}`}
+        aria-live="polite"
+      >
+        {item.quantity}
+      </output>
+
+      <button
+        className="catalog-card__quantity-button"
+        type="button"
+        aria-label={`Increase ${item.title} quantity`}
+        onClick={onIncrease}
+      >
+        +
+      </button>
+    </div>
+  );
+}
+
+function CatalogCard({ item }: CatalogCardProps) {
+  const dispatch = useDispatch<AppDispatch>();
+
+  const addToCart = () => {
+    dispatch(itemAdded({ ...item, quantity: 1 }));
+  };
 
   const incrementQuantity = () => {
-    setQuantity((prev) => prev + 1);
+    dispatch(itemQuantityChanged({ id: item.id, quantity: item.quantity + 1 }));
   };
 
   const decrementQuantity = () => {
-    setQuantity((prev) => Math.max(1, prev - 1));
-  };
+    if (item.quantity === 1) {
+      dispatch(itemDeleted(item.id));
+      return;
+    }
 
-  const addToCart = () => {
-    dispatch(itemAdded({ ...item, quantity }));
+    dispatch(itemQuantityChanged({ id: item.id, quantity: item.quantity - 1 }));
   };
 
   return (
@@ -31,33 +86,12 @@ function CatalogCard({ item }: CatalogCardProps) {
       <h3 className="catalog-card__title">{item.title}</h3>
       <p className="catalog-card__price">${item.price.toFixed(2)}</p>
 
-      <div className="catalog-card__quantity" aria-label="Quantity">
-        <button
-          className="catalog-card__quantity-button"
-          type="button"
-          aria-label="Decrease quantity"
-          onClick={decrementQuantity}
-        >
-          -
-        </button>
-
-        <output className="catalog-card__quantity-value" aria-live="polite">
-          {quantity}
-        </output>
-
-        <button
-          className="catalog-card__quantity-button"
-          type="button"
-          aria-label="Increase quantity"
-          onClick={incrementQuantity}
-        >
-          +
-        </button>
-      </div>
-
-      <button className="catalog-card__button" type="button" onClick={addToCart}>
-        {quantity > 1 ? 'Add more to cart' : 'Add to cart'}
-      </button>
+      <CatalogCardActions
+        item={item}
+        onAdd={addToCart}
+        onDecrease={decrementQuantity}
+        onIncrease={incrementQuantity}
+      />
     </li>
   );
 }
