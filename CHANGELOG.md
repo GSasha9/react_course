@@ -79,3 +79,27 @@
 - **Decision & justification:** «простые компоненты тестировать изолированно для быстрой диагностики, а компоненты, зависящие от Redux, router или context, — с настоящими провайдерами и стабилизированными сетевыми запросами, чтобы проверить их реальное взаимодействие».
 - **Concepts explained:** Isolated tests narrow failures; real providers exercise component integration. API-module and Playwright tests are outside the requested scope.
 - **TODO:** No remaining work in the requested scope. API-module and Playwright tests remain excluded as requested.
+
+## 2026-12-28 — Choosing the deployment platform
+
+- **Did:** Selected GitHub Pages for automatic deployment from `state-management_GSasha9`; added the branch-specific deployment workflow and Vite's project-site base path. First deploy remains pending.
+- **Options considered:** GitHub Pages via Actions, Netlify, or Vercel; weighed where deployment configuration lives, account/secrets needs, Vite base path, and branch production-versus-preview behavior. Reading: `docs/TASK.md` — deployment requirement; Vite static deployment guide.
+- **Decision & justification:** Declined by student — chose GitHub Pages but gave no reason. Justification still owed.
+- **Concepts explained:** Deployment can be configured to publish updates only from the selected branch.
+- **TODO:** Enable GitHub Pages with GitHub Actions in repository settings and provide a one-line platform justification.
+
+## 2026-12-28 — Allowing the Sass watcher build script
+
+- **Did:** Allowed the `@parcel/watcher` build script in `pnpm-workspace.yaml`; `pnpm install --frozen-lockfile` completed successfully.
+- **Options considered:** Allow only `@parcel/watcher` to run its install/build script or keep scripts blocked and remove/replace the dependency chain; weighed trust in the script, Sass usage, and scope of dependency changes. Reading: pnpm `approve-builds` and `allowBuilds` documentation.
+- **Decision & justification:** Declined by student — chose to allow `@parcel/watcher` but gave no reason. Justification still owed.
+- **Concepts explained:** pnpm blocks dependency build scripts unless explicitly allowed; CI follows the committed policy.
+- **TODO:** Provide a one-line reason for allowing this dependency script.
+
+## 2026-12-28 — Preserving browser routes on GitHub Pages
+
+- **Did:** Kept browser-style URLs, added a Pages `404.html` redirect that restores the requested path before React Router initializes, and set the router basename from Vite's base URL. A direct `/react_course/cart?probe=1` smoke check passed against a Pages-style static server.
+- **Options considered:** Hash-based routes or browser URLs with a static-host fallback; weighed URL appearance, direct navigation/refresh behavior, setup complexity, and compatibility with React Router. Reading: `docs/router.md`; Vite guide to GitHub Pages.
+- **Decision & justification:** Declined by student — chose browser URLs with fallback but gave no reason. Justification still owed.
+- **Concepts explained:** GitHub Pages serves static files and does not automatically rewrite unknown nested paths to the SPA entry point.
+- **TODO:** Provide a one-line reason for retaining browser URLs with the Pages fallback.
