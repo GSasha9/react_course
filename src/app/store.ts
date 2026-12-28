@@ -1,20 +1,31 @@
-import { configureStore, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { configureStore, createSlice, type Middleware, type PayloadAction } from '@reduxjs/toolkit';
 import type { Product } from '../feature/catalog/api/catalogApi';
+import { getExistingCart } from '../utils/getExistingCart';
 
 export interface CartItem extends Product {
   quantity: number;
 }
 
-interface CartState {
+export interface CartState {
   items: CartItem[];
   totalItemsCount: number;
   totalPrice: number;
 }
 
-const initialState: CartState = {
+const initialState: CartState = getExistingCart() ?? {
   items: [],
   totalItemsCount: 0,
   totalPrice: 0,
+};
+
+const cartMiddleware: Middleware = (store) => (next) => (action) => {
+  const result = next(action);
+
+  const cart = store.getState().cart;
+
+  localStorage.setItem('user-cart', JSON.stringify(cart));
+
+  return result;
 };
 
 const cartSlice = createSlice({
@@ -66,6 +77,7 @@ export const store = configureStore({
   reducer: {
     cart: cartSlice.reducer,
   },
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(cartMiddleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;
